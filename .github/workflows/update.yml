@@ -1,0 +1,47 @@
+# Automatic data updates for the India Global Shock Monitor.
+# Times are UTC. 13:00 UTC = 18:30 IST, after the NSE closes at 15:30 IST.
+name: Update data
+
+on:
+  schedule:
+    - cron: "0 13 * * 1-5"    # daily: Monday to Friday, 18:30 IST
+    - cron: "0 4 * * 6"       # weekly: Saturday, 09:30 IST
+    - cron: "0 5 3 * *"       # monthly: 3rd of each month, 10:30 IST
+  workflow_dispatch:           # adds a "Run workflow" button for manual runs
+    inputs:
+      mode:
+        description: "daily, weekly or monthly"
+        required: true
+        default: "daily"
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Choose mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ github.event.inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 4 * * 6" ]; then
+            echo "mode=weekly" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 5 3 * *" ]; then
+            echo "mode=monthly" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=daily" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run update
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python update.py ${{ steps.mode.outputs.mode }}
