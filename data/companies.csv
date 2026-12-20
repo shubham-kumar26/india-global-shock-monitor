@@ -1,0 +1,28 @@
+ticker,company_name,sector,linked_commodity,oil_role
+ONGC.NS,ONGC,Oil and gas,crude,producer
+OIL.NS,Oil India,Oil and gas,crude,producer
+IOC.NS,Indian Oil Corporation,Oil and gas,petroleum_products,refiner
+BPCL.NS,Bharat Petroleum,Oil and gas,petroleum_products,refiner
+HINDPETRO.NS,Hindustan Petroleum,Oil and gas,petroleum_products,refiner
+RELIANCE.NS,Reliance Industries,Oil and gas,petroleum_products,refiner
+INDIGO.NS,InterGlobe Aviation (IndiGo),Aviation,crude,consumer
+ASIANPAINT.NS,Asian Paints,Paints,crude,consumer
+BERGEPAINT.NS,Berger Paints,Paints,crude,consumer
+MRF.NS,MRF,Tyres,crude,consumer
+APOLLOTYRE.NS,Apollo Tyres,Tyres,crude,consumer
+CEATLTD.NS,CEAT,Tyres,crude,consumer
+HINDUNILVR.NS,Hindustan Unilever,FMCG,edible_oils,
+MARICO.NS,Marico,FMCG,edible_oils,
+TITAN.NS,Titan,Jewellery,gold,
+KALYANKJIL.NS,Kalyan Jewellers,Jewellery,gold,
+NTPC.NS,NTPC,Power and coal,coal,
+TATAPOWER.NS,Tata Power,Power and coal,coal,
+COALINDIA.NS,Coal India,Power and coal,coal,
+CHAMBLFERT.NS,Chambal Fertilisers,Fertilisers,fertilisers,
+COROMANDEL.NS,Coromandel International,Fertilisers,fertilisers,
+SUNPHARMA.NS,Sun Pharma,Pharma,pharma,
+DRREDDY.NS,Dr. Reddy's Laboratories,Pharma,pharma,
+CIPLA.NS,Cipla,Pharma,pharma,
+DIXON.NS,Dixon Technologies,Electronics manufacturing,electronics,
+KAYNES.NS,Kaynes Technology,Electronics manufacturing,electronics,
+^NSEI,Nifty 50 index,Market index,,
