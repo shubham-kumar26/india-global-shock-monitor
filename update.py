@@ -1,7 +1,7 @@
 """Run the automatic updates. GitHub Actions calls this on a schedule; you can also run it by hand.
 
 Run:  python update.py daily      (weekday evenings: new prices, shock detector, event study)
-      python update.py weekly     (Saturdays: daily steps + sensitivity + risk classifier)
+      python update.py weekly     (Saturdays: daily steps + TradeStat trade data + sensitivity + risk classifier)
       python update.py monthly    (3rd of each month: World Bank Pink Sheet prices)
 
 Each step is logged to the update_log table, which the dashboard reads to show "last updated".
@@ -25,7 +25,7 @@ DAILY = [
 ]
 STEPS = {
     "daily": DAILY,
-    "weekly": DAILY + [["sensitivity.py"], ["risk_classifier.py"]],
+    "weekly": DAILY + [["fetch_tradestat.py"], ["sensitivity.py"], ["risk_classifier.py"]],
     "monthly": [["fetch_pink_sheet.py"]],
 }
 
