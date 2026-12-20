@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+data/trade/*.csv
+data/trade/*.xlsx
+data/prices/*.xlsx
+.streamlit/secrets.toml
