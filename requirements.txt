@@ -7,3 +7,5 @@ scikit-learn>=1.3
 statsmodels>=0.14
 requests>=2.31
 streamlit>=1.50
+beautifulsoup4>=4.11
+lxml>=4.9
