@@ -1,3 +1,29 @@
+# India Global Shock Monitor
+
+How global shocks (wars, sanctions, tariffs, oil supply cuts) reach India through trade, the rupee
+and the stock market. A personal research project covering 8 commodities, 10 sectors and 26 NSE
+stocks from 2015, with a Streamlit dashboard that refreshes automatically.
+
+**Stack:** Python, PostgreSQL (Neon), pandas, scikit-learn, statsmodels, Streamlit, GitHub Actions.
+**Data:** Yahoo Finance (daily prices), World Bank Pink Sheet (monthly commodity prices),
+Ministry of Commerce TradeStat (monthly trade by country).
+
+## What it does
+
+- **Shock detection:** flags unusual days in Brent, gold, USD/INR and the Nifty and matches them to
+  26 known global shocks. A simple volatility-scaled rule beat an Isolation Forest.
+- **Event studies:** how each sector and stock moved and recovered after each shock.
+- **Sensitivity regressions:** 624 weeks of data show oil producers (ONGC, Oil India) gain and
+  Asian Paints and HPCL lose when Brent rises.
+- **Risk models:** predicting *which sector will fall* was no better than random (reported honestly);
+  predicting sector *turbulence* worked (test AUC 0.70) with a simple persistence rule.
+- **Trade dependency:** import bills, top suppliers and concentration risk (HHI) per commodity.
+- **Automation:** GitHub Actions refreshes prices and models on a schedule; every run is logged.
+
+Not investment advice. The sections below document each week of the build.
+
+---
+
 # India Global Shock Monitor: week 1 (data foundation)
 
 Goal of week 1: all seven tables loaded into Neon PostgreSQL, and the test query in
