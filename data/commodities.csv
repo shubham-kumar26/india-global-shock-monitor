@@ -1,0 +1,9 @@
+commodity_id,name,hs_codes,direction,tradestat_codes
+crude,Crude oil,2709,import,S5
+gold,Gold,7108,import,G6
+edible_oils,Edible oils (soybean; palm; sunflower),1507;1511;1512,import,B8
+coal,Coal,2701,import,F1
+fertilisers,Fertilisers,3102;3103;3104;3105,import,H3;H2
+electronics,Electronics (phones; integrated circuits),8517;8542,both,P2;P4
+pharma,Pharmaceuticals (medicaments),3004,export,H8
+petroleum_products,Petroleum products,2710,export,S6
