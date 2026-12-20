@@ -231,9 +231,14 @@ streamlit run app.py             # opens in your browser; reads DATABASE_URL fro
 | Schedule | Steps |
 |---|---|
 | Weekdays, 18:30 IST | stock prices, USD/INR, Brent and gold (last 14 days), shock detector, event study |
-| Saturdays, 09:30 IST | the daily steps + sensitivity regressions + risk classifier |
+| Saturdays, 09:30 IST | the daily steps + new TradeStat trade data + sensitivity regressions + risk classifier |
 | 3rd of each month | World Bank Pink Sheet prices |
-| Manual | TradeStat trade data (no public API; download monthly and run `load_trade.py`) |
+
+TradeStat has no public API, so `fetch_tradestat.py` fills in the site's own search form (one month
+and series at a time, 1 second apart). It re-downloads the last 2 stored months to pick up revisions,
+skips months not yet published, and refuses to write if TradeStat's country names or codes no longer
+match the stored data. If the site ever blocks it or adds a CAPTCHA, it stops and the run is marked as
+failed; download that month by hand and run `load_trade.py` instead.
 
 If a step fails, the later steps still run, the failure is logged in `update_log` (shown on the
 dashboard's Method page) and GitHub emails you that the run failed.
