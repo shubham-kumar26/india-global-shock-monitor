@@ -1,5 +1,7 @@
 # India Global Shock Monitor
 
+**Live dashboard:** https://india-shock-monitor.streamlit.app/
+
 How global shocks (wars, sanctions, tariffs, oil supply cuts) reach India through trade, the rupee
 and the stock market. A personal research project covering 8 commodities, 10 sectors and 26 NSE
 stocks from 2015, with a Streamlit dashboard that refreshes automatically.
@@ -19,6 +21,23 @@ Ministry of Commerce TradeStat (monthly trade by country).
   predicting sector *turbulence* worked (test AUC 0.70) with a simple persistence rule.
 - **Trade dependency:** import bills, top suppliers and concentration risk (HHI) per commodity.
 - **Automation:** GitHub Actions refreshes prices and models on a schedule; every run is logged.
+
+## What I found
+
+- **Oil winners and losers:** across 624 weeks of data, ONGC and Oil India gain when Brent rises, while Asian Paints and HPCL lose.
+- **A simple rule beat machine learning for shock detection:** a volatility-scaled rule did better than an Isolation Forest at flagging unusual market days.
+- **Direction is not predictable, turbulence is:** predicting which sector will fall was no better than random, and I report that openly. Predicting which sectors will be turbulent worked, with a test AUC of 0.70 and a simple persistence rule as the baseline.
+- **India's crude imports are concentrated:** in 2025 Russia was the largest supplier at about 31% of crude import value, followed by Iraq, Saudi Arabia, the UAE and the USA. The concentration index (HHI) rose sharply from 2023.
+
+## How it works
+
+`Data sources (Yahoo Finance, World Bank Pink Sheet, Ministry of Commerce TradeStat)` -> `Python loaders and cleaning` -> `PostgreSQL on Neon` -> `shock detector, event study, regressions, risk classifier` -> `Streamlit dashboard`
+
+GitHub Actions refreshes the data on a schedule: weekdays 18:30 IST for prices and shock detection, Saturdays for trade data and models, and the 3rd of each month for commodity prices. Every step is logged, and a failed run sends an email.
+
+## Limits
+
+TradeStat has no public API, so trade data comes from the site's search form and can break if the site changes. Recent trade months are provisional and get revised.
 
 Not investment advice. The sections below document each week of the build.
 
