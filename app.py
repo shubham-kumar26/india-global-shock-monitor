@@ -119,7 +119,8 @@ def page_shock_monitor() -> None:
         "Gold ($/oz)": "SELECT date, close AS v FROM commodity_daily WHERE series = 'gold'",
         "Nifty 50": "SELECT date, close AS v FROM stock_prices WHERE ticker = '^NSEI'",
     }
-    series = {name: q(sql + " ORDER BY date") for name, sql in factors.items()}
+    series = {name: q(sql + " ORDER BY date").dropna(subset=["v"]).reset_index(drop=True)  # skip days the source has no value for
+                  for name, sql in factors.items()}
     for name in ("Brent crude ($/bbl)", "USD/INR (₹ per $)", "Gold ($/oz)"):
         df = series[name]                      # hide one-day data errors from the source
         df["v"] = despike(df.set_index("date").v.astype(float))[0].to_numpy()
