@@ -24,6 +24,13 @@ Ministry of Commerce TradeStat (monthly trade by country).
 - **Trade dependency:** import bills, top suppliers and concentration risk (HHI) per commodity.
 - **Automation:** GitHub Actions refreshes prices and models on a schedule; every run is logged.
 
+## Screenshots
+
+<img width="827" height="529" alt="trade-dependency" src="https://github.com/user-attachments/assets/f888f43b-f39f-47c6-ad2f-19fe9cdbbe81" />
+<img width="827" height="529" alt="event-explorer" src="https://github.com/user-attachments/assets/3b38f3d1-1d54-48ed-ac37-70bd53f28542" />
+
+
+
 ## What I found
 
 - **Oil winners and losers:** across 624 weeks of data, ONGC and Oil India gain when Brent rises, while Asian Paints and HPCL lose.
