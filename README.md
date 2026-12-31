@@ -35,6 +35,18 @@ Ministry of Commerce TradeStat (monthly trade by country).
 
 `Data sources (Yahoo Finance, World Bank Pink Sheet, Ministry of Commerce TradeStat)` -> `Python loaders and cleaning` -> `PostgreSQL on Neon` -> `shock detector, event study, regressions, risk classifier` -> `Streamlit dashboard`
 
+```mermaid
+flowchart LR
+  A["Yahoo Finance<br/>daily prices"] --> D
+  B["World Bank Pink Sheet<br/>monthly commodities"] --> D
+  C["TradeStat<br/>monthly trade by country"] --> D
+  D["Python loaders<br/>and cleaning"] --> E[("PostgreSQL<br/>on Neon")]
+  E --> F["Shock detector<br/>Event study<br/>Regressions<br/>Risk classifier"]
+  F --> G["Streamlit<br/>dashboard"]
+  H["GitHub Actions<br/>schedule"] -.-> D
+  H -.-> F
+```
+
 GitHub Actions refreshes the data on a schedule: weekdays 18:30 IST for prices and shock detection, Saturdays for trade data and models, and the 3rd of each month for commodity prices. Every step is logged, and a failed run sends an email.
 
 ## Limits
