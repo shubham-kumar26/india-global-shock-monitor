@@ -2,6 +2,8 @@
 
 **Live dashboard:** https://india-shock-monitor.streamlit.app/
 
+**Docs:** [Product write-up](docs/PRODUCT_WRITEUP.md), [Metrics and evaluation](docs/METRICS_AND_EVALUATION.md), [Business memo](docs/BUSINESS_MEMO.md)
+
 How global shocks (wars, sanctions, tariffs, oil supply cuts) reach India through trade, the rupee
 and the stock market. A personal research project covering 8 commodities, 10 sectors and 26 NSE
 stocks from 2015, with a Streamlit dashboard that refreshes automatically.
