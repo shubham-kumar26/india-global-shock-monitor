@@ -25,6 +25,7 @@ Ministry of Commerce TradeStat (monthly trade by country).
 - **Automation:** GitHub Actions refreshes prices and models on a schedule; every run is logged.
 
 ## Screenshots
+<img width="827" height="529" alt="shock-monitor" src="https://github.com/user-attachments/assets/c07584a2-9a6e-498a-a55e-188b23fc3d18" />
 
 <img width="827" height="529" alt="trade-dependency" src="https://github.com/user-attachments/assets/f888f43b-f39f-47c6-ad2f-19fe9cdbbe81" />
 <img width="827" height="529" alt="event-explorer" src="https://github.com/user-attachments/assets/3b38f3d1-1d54-48ed-ac37-70bd53f28542" />
